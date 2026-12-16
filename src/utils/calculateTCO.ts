@@ -28,14 +28,19 @@ export function interpolateMileageCurve(obj: Record<string, number>, mileage: nu
   return obj[keys[0]];
 }
 
-/** Total lifetime mileage, or null when the inputs don't describe any driving. */
+/** Reject invalid inputs before loading car data or computing per-mile costs. */
 function lifetimeMileage(input: TCOInput): number | null {
+  if (input.annualMileage <= 0 || input.ownershipYears <= 0) return null;
+  if (!Number.isFinite(input.purchasePrice) || input.purchasePrice < 0) return null;
   const miles = input.annualMileage * input.ownershipYears;
   if (!Number.isFinite(miles) || miles <= 0) return null;
   return miles;
 }
 
 export async function calculateTCO(input: TCOInput): Promise<TCOOutput | null> {
+  const ownershipMiles = lifetimeMileage(input);
+  if (ownershipMiles == null) return null;
+
   try {
     const [cars, fuelPrices, insuranceRates, taxRates, zipToState] = await Promise.all([
       dataService.getCarData(),
@@ -50,10 +55,6 @@ export async function calculateTCO(input: TCOInput): Promise<TCOOutput | null> {
     );
     
     if (!car) return null;
-
-    // Guard the zero/negative-mileage edge case: cost-per-mile would divide by zero.
-    const ownershipMiles = lifetimeMileage(input);
-    if (ownershipMiles == null) return null;
 
     const state = zipToState[input.zipCode] || 'CA';
     const insuranceRate = insuranceRates.find(r => r.state === state) || insuranceRates[0];
@@ -83,6 +84,7 @@ export async function calculateTCO(input: TCOInput): Promise<TCOOutput | null> {
     const totalCost = depreciation + fuel + maintenance + insurance + taxesAndFees - resaleValue;
     const costPerMile = totalCost / ownershipMiles;
     const costPerYear = totalCost / input.ownershipYears;
+    if (!Number.isFinite(costPerMile) || !Number.isFinite(costPerYear)) return null;
 
     return {
       totalCost,
@@ -104,15 +106,14 @@ export async function calculateTCO(input: TCOInput): Promise<TCOOutput | null> {
 }
 
 export function calculateTCOSync(input: TCOInput): TCOOutput | null {
-  const car = require('../data/cars').ALL_CARS.find(
+  const ownershipMiles = lifetimeMileage(input);
+  if (ownershipMiles == null) return null;
+
+  const car: CarData | undefined = require('../data/cars').ALL_CARS.find(
     (c: CarData) => c.make === input.make && c.model === input.model && c.year === input.year
   );
   
   if (!car) return null;
-
-  // Guard the zero/negative-mileage edge case: cost-per-mile would divide by zero.
-  const ownershipMiles = lifetimeMileage(input);
-  if (ownershipMiles == null) return null;
 
   const zipToState = require('../data/zipToState').ZIP_TO_STATE;
   const state = zipToState[input.zipCode] || 'CA';
@@ -123,7 +124,7 @@ export function calculateTCOSync(input: TCOInput): TCOOutput | null {
 
   const depreciation = car.msrp - interpolateMileageCurve(car.usedPrices, ownershipMiles);
 
-  const fuel = ((input.annualMileage / car.mpg) * fuelPrice * input.ownershipYears);
+  const fuel = ((input.annualMileage / car.mpg.combined) * fuelPrice * input.ownershipYears);
 
   const maintenance = interpolateMileageCurve(car.maintenanceByMileage, ownershipMiles);
 
@@ -136,6 +137,7 @@ export function calculateTCOSync(input: TCOInput): TCOOutput | null {
   const totalCost = depreciation + fuel + maintenance + insurance + taxesAndFees - resaleValue;
   const costPerMile = totalCost / ownershipMiles;
   const costPerYear = totalCost / input.ownershipYears;
+  if (!Number.isFinite(costPerMile) || !Number.isFinite(costPerYear)) return null;
 
   return {
     totalCost,
