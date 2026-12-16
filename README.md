@@ -54,7 +54,7 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-There are no tests. CI runs `npx tsc --noEmit` at the root and `npm run build` in `webapp/`.
+Run the ownership cost tests with `npx tsx --test tests/calculateTCO.test.ts`. CI runs `npx tsc --noEmit` at the root and `npm run build` in `webapp/`.
 
 ## How it works
 
