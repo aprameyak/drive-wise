@@ -3,9 +3,8 @@
 import Link from 'next/link'
 import { Car, Menu, X } from 'lucide-react'
 import { useState } from 'react'
-import type { HeaderProps } from '../types'
 
-export default function Header({}: HeaderProps) {
+export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (

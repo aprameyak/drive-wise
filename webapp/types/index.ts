@@ -1,9 +1,3 @@
-export interface HeaderProps {
-}
-
-export interface FooterProps {
-}
-
 export interface FAQItemProps {
   question: string
   answer: string
