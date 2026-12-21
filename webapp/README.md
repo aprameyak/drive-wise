@@ -21,6 +21,18 @@
 
 - **Frontend**: Next.js, React, TypeScript, Tailwind CSS
 
+## Running Locally
+
+Prerequisites: Node.js (18 or newer, as required by Next.js 15) and npm.
+
+```bash
+cd webapp
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. Other scripts from `package.json`: `npm run build` then `npm start` for a production build, and `npm run lint` to lint.
+
 ## Deployment
 
 Visit the live site at [https://drivewise-admin.vercel.app](https://drivewise-admin.vercel.app)
