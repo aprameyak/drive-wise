@@ -2,7 +2,7 @@
 
 A mobile app that estimates the total cost of owning a car (depreciation, fuel, insurance, maintenance, taxes and fees) based on your budget, annual mileage, ownership length, and ZIP code, and ranks cars by that cost. Built with Expo and React Native.
 
-The repo also contains the app's companion website in `webapp/` (landing, support, and privacy pages), deployed at https://drivewiseadmin.aprameyakannan.com.
+The repo also contains the app's companion website in `webapp/` (landing, support, and privacy pages) — see [webapp/README.md](webapp/README.md) for how to run it locally, deployed at https://drivewiseadmin.aprameyakannan.com.
 
 ## Features
 
@@ -31,7 +31,7 @@ The repo also contains the app's companion website in `webapp/` (landing, suppor
 - Mobile: Expo SDK 53, React Native 0.79, React 19, TypeScript
 - Navigation: React Navigation (native stack and bottom tabs)
 - State: Zustand persisted to AsyncStorage
-- Website (`webapp/`): Next.js 14, React 18, TypeScript, Tailwind CSS
+- Website (`webapp/`): Next.js 15, React 18, TypeScript, Tailwind CSS
 
 ## Getting started
 
