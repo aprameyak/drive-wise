@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { ALL_CARS } from '../src/data/cars';
 import { dataService } from '../src/services/dataService';
-import { calculateTCO, calculateTCOSync } from '../src/utils/calculateTCO';
+import { calculateTCO, calculateTCOSync, interpolateMileageCurve } from '../src/utils/calculateTCO';
 
 const car = ALL_CARS[0];
 const valid = {
@@ -39,3 +39,17 @@ for (const calculate of [calculateTCO, calculateTCOSync]) {
     assert.equal(await calculate({ ...valid, annualMileage: Number.MIN_VALUE }), null);
   });
 }
+
+test('interpolateMileageCurve clamps, interpolates and handles an empty curve', () => {
+  const curve = { '10000': 100, '20000': 300 };
+  assert.equal(interpolateMileageCurve(curve, 5000), 100);
+  assert.equal(interpolateMileageCurve(curve, 15000), 200);
+  assert.equal(interpolateMileageCurve(curve, 90000), 300);
+  assert.equal(interpolateMileageCurve({}, 15000), 0);
+});
+
+test('returns null for a car that is not listed', async t => {
+  t.mock.method(dataService, 'getCarData', async () => ALL_CARS);
+  assert.equal(await calculateTCO({ ...valid, model: 'missing' }), null);
+  assert.equal(calculateTCOSync({ ...valid, model: 'missing' }), null);
+});
