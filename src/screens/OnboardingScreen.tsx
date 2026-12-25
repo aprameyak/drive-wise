@@ -95,6 +95,11 @@ const OnboardingScreen = () => {
       return;
     }
 
+    if (!/^\d{5}$/.test(formData.zipCode)) {
+      Alert.alert('Invalid ZIP Code', 'Please enter a 5-digit ZIP code.');
+      return;
+    }
+
     const userProfile: UserProfile = {
       id: Date.now().toString(),
       email: 'user@example.com',
