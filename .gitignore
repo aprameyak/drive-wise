@@ -25,3 +25,9 @@ yarn-error.*
 .env*.local
 
 *.tsbuildinfo
+
+.env
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
