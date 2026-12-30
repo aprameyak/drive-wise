@@ -14,9 +14,23 @@ import {
 } from 'lucide-react'
 import type { HomePageProps } from '../types'
 
+export const metadata = { alternates: { canonical: "https://drivewiseadmin.aprameyakannan.com/" } };
+
 export default function HomePage(props: HomePageProps): JSX.Element {
   return (
     <div className="min-h-screen bg-gray-50">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "DriveWise",
+            url: "https://drivewiseadmin.aprameyakannan.com/",
+            description: "Compare vehicles and estimate the cost of ownership.",
+          }),
+        }}
+      />
       <Header />
       
       <section className="text-white bg-primary-800">

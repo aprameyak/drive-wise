@@ -5,7 +5,7 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://drivewise.com'),
+  metadataBase: new URL('https://drivewiseadmin.aprameyakannan.com'),
   title: 'DriveWise - Smart Car Recommendations & TCO Optimization',
   description: 'Make informed car buying decisions with DriveWise. Get personalized car recommendations, compare total cost of ownership, and optimize your automotive investments.',
   keywords: 'car recommendations, TCO, total cost of ownership, car comparison, automotive, car buying',
