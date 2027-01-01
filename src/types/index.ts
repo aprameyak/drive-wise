@@ -92,17 +92,6 @@ export interface CarRecommendation {
   };
 }
 
-export interface ComparisonResult {
-  cars: CarRecommendation[];
-  winner: CarRecommendation;
-  savings: number;
-  analysis: {
-    bestValue: CarRecommendation;
-    bestReliability: CarRecommendation;
-    bestFuelEfficiency: CarRecommendation;
-  };
-}
-
 export interface Alert {
   id: string;
   type: 'price_change' | 'buy_window' | 'sell_window' | 'maintenance';
@@ -112,13 +101,6 @@ export interface Alert {
   priority: 'low' | 'medium' | 'high';
   isRead: boolean;
   createdAt: Date;
-}
-
-export interface DepreciationData {
-  year: number;
-  mileage: number;
-  value: number;
-  confidence: number;
 }
 
 export interface NavigationProps {

@@ -1,6 +1,6 @@
 import { CarData } from '../types';
 
-export const CARS_DATA: CarData[] = [
+export const ALL_CARS: CarData[] = [
   {
     id: '1',
     make: "Toyota",
@@ -448,4 +448,3 @@ export const CARS_DATA: CarData[] = [
   }
 ];
 
-export const ALL_CARS = CARS_DATA; 

@@ -1,11 +1,5 @@
 import { CarData } from '../types';
 
-export const APP_CONFIG = {
-  name: 'DriveWise',
-  version: '1.0.0',
-  description: 'Used Car TCO Optimizer',
-};
-
 export const USAGE_TYPES = [
   { label: 'City Driving', value: 'city' },
   { label: 'Highway Driving', value: 'highway' },
@@ -17,46 +11,6 @@ export const MAINTENANCE_TOLERANCE = [
   { label: 'Medium (Some DIY)', value: 'medium' },
   { label: 'High (Professional only)', value: 'high' },
 ] as const;
-
-export const FUEL_TYPES = [
-  { label: 'Gasoline', value: 'gasoline' },
-  { label: 'Hybrid', value: 'hybrid' },
-  { label: 'Electric', value: 'electric' },
-  { label: 'Diesel', value: 'diesel' },
-] as const;
-
-export const YEARS = Array.from({ length: 25 }, (_, i) => 2024 - i);
-
-export const FUEL_PRICES = {
-  gasoline: 3.50,
-  diesel: 4.20,
-  electric: 0.12,
-};
-
-export const INSURANCE_RATES = {
-  base: 1200,
-  perYear: 50,
-  perMileage: 0.02,
-};
-
-export const TAX_RATES = {
-  sales: 0.08,
-  annual: 0.02,
-};
-
-export const MAINTENANCE_MULTIPLIERS = {
-  low: 0.7,
-  medium: 1.0,
-  high: 1.4,
-};
-
-export const DEPRECIATION_CURVES = {
-  luxury: 0.25,
-  standard: 0.18,
-  economy: 0.22,
-  hybrid: 0.20,
-  electric: 0.30,
-};
 
 export const COLORS = {
   primary: '#2563eb',
